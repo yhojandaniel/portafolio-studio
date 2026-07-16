@@ -1,0 +1,40 @@
+#cloud-config
+autoinstall:
+  version: 1
+  locale: es_PE.UTF-8
+  keyboard:
+    layout: latam
+  identity:
+    hostname: vm-app1
+    username: sysadmin
+    password: "<PASSWORD_HASH_AQUI>"  # Generar con: mkpasswd -m sha-512  (paquete whois). Pegar el hash completo entre comillas.
+  ssh:
+    install-server: true
+    allow-pw: true
+    authorized-keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMDKYs/gO41WIM2ELpVemNoka17zKDhJlehibismU5s1 yhojan@admin
+  storage:
+    layout:
+      name: direct
+      match:
+        size: largest
+  network:
+    version: 2
+    ethernets:
+      nic0:
+        match:
+          name: "en*"
+        dhcp4: false
+        addresses:
+          - 10.0.50.21/24
+        routes:
+          - to: default
+            via: 10.0.50.1
+        nameservers:
+          addresses:
+            - 8.8.8.8
+  packages:
+    - qemu-guest-agent
+  updates: security
+  late-commands:
+    - curtin in-target -- systemctl enable qemu-guest-agent

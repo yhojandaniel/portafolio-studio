@@ -1,0 +1,14 @@
+# Imágenes y medios pesados
+isos/
+vms/
+backups/
+*.qcow2
+*.iso
+
+# Credenciales: solo se versionan los .example
+configs/autoinstall/*/user-data
+
+# Artefactos temporales
+*.img
+seed-*.iso
+*.swp
