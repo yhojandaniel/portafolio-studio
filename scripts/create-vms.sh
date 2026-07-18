@@ -73,12 +73,13 @@ for vm in "${VMS[@]}"; do
         --disk "path=$VMS_DIR/seed-$vm.iso,device=cdrom" \
         --network "network=$NETWORK,model=virtio" \
         --location "$ISO,kernel=casper/vmlinuz,initrd=casper/initrd" \
-        --extra-args "autoinstall console=ttyS0,115200n8" \
+        --extra-args 'autoinstall ds=nocloud console=ttyS0,115200n8' \
         --graphics none \
         --console pty,target_type=serial \
-        --noautoconsole
+        --noautoconsole \
+        --wait -1
 
-    echo ">> $vm instalándose. Consola: virsh -c $CONNECT console $vm"
+    echo ">> $vm instalada y arrancada."
 done
 
 echo
