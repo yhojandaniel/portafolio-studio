@@ -1,0 +1,61 @@
+{
+  "uid": "portafolio-nodos",
+  "title": "Portafolio — Nodos (CPU/RAM/Disco)",
+  "tags": ["portafolio"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "time": {"from": "now-30m", "to": "now"},
+  "panels": [
+    {
+      "id": 1,
+      "title": "CPU en uso (%) por nodo",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+      "fieldConfig": {"defaults": {"unit": "percent", "min": 0, "max": 100}},
+      "targets": [
+        {
+          "expr": "100 - (avg by (nodo) (rate(node_cpu_seconds_total{mode=\"idle\"}[5m])) * 100)",
+          "legendFormat": "{{nodo}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "RAM en uso (%) por nodo",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "fieldConfig": {"defaults": {"unit": "percent", "min": 0, "max": 100}},
+      "targets": [
+        {
+          "expr": "(1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100",
+          "legendFormat": "{{nodo}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Disco raíz en uso (%) por nodo",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+      "fieldConfig": {"defaults": {"unit": "percent", "min": 0, "max": 100}},
+      "targets": [
+        {
+          "expr": "(1 - (node_filesystem_avail_bytes{mountpoint=\"/\"} / node_filesystem_size_bytes{mountpoint=\"/\"})) * 100",
+          "legendFormat": "{{nodo}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Nodos activos (up)",
+      "type": "stat",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+      "fieldConfig": {"defaults": {"unit": "short", "mappings": [{"type": "value", "options": {"0": {"text": "CAÍDO"}, "1": {"text": "OK"}}}]}},
+      "targets": [
+        {"expr": "up{job=\"nodes\"}", "legendFormat": "{{nodo}}"}
+      ]
+    }
+  ]
+}
