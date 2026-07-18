@@ -1,0 +1,9 @@
+services:
+  portafolio:
+    build: .
+    image: portafolio-app:1.0
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "postgresql://port_app:CAMBIAR_ESTA_CLAVE@10.0.50.30:5432/portafolio"
+    ports:
+      - "8000:8000"

@@ -13,3 +13,10 @@ scrape_configs:
         labels: {nodo: vm-db}
       - targets: ['10.0.50.40:9100']
         labels: {nodo: vm-nas}
+  - job_name: portafolio-app
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['10.0.50.21:8000']
+        labels: {nodo: vm-app1, app: portafolio}
+      - targets: ['10.0.50.22:8000']
+        labels: {nodo: vm-app2, app: portafolio}
