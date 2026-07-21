@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso · Portafolio Studio (Sede)</title>
+  <style>
+    :root{--bg:#f4f6fb;--surface:#fff;--surface-2:#f8fafc;--border:#e3e8f0;--text:#1a2233;--muted:#64748b;--accent:#0f9d58;--danger:#e5484d;--shadow:0 1px 3px rgba(16,24,40,.06),0 12px 34px rgba(16,24,40,.10)}
+    @media(prefers-color-scheme:dark){:root{--bg:#0b1020;--surface:#141b2e;--surface-2:#0f1626;--border:#26304a;--text:#e6ebff;--muted:#94a3b8;--accent:#3ddc97;--danger:#ff6369;--shadow:0 1px 3px rgba(0,0,0,.4),0 12px 34px rgba(0,0,0,.5)}}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:20px}
+    .card{width:100%;max-width:380px;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:30px 28px}
+    .logo{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#0891b2);display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.4rem;margin-bottom:16px}
+    h1{margin:0 0 3px;font-size:1.2rem}.sub{margin:0 0 22px;color:var(--muted);font-size:.86rem}
+    label{display:block;font-size:.8rem;font-weight:600;margin:14px 0 6px}
+    input{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);color:var(--text);font-size:.95rem}
+    input:focus{outline:none;border-color:var(--accent)}
+    button{width:100%;margin-top:22px;padding:12px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:.95rem;font-weight:700;cursor:pointer}
+    button:disabled{opacity:.6;cursor:progress}
+    .err{margin-top:14px;color:var(--danger);font-size:.84rem;min-height:1.1em;text-align:center}
+    .hint{margin-top:18px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:.76rem;text-align:center}
+    .hint code{font-family:ui-monospace,monospace;color:var(--accent)}
+  </style>
+</head>
+<body>
+  <form class="card" id="f" autocomplete="on">
+    <div class="logo">P</div>
+    <h1>Portafolio Studio</h1>
+    <p class="sub">Acceso a la estación de trabajo — sede local</p>
+    <label for="u">Usuario</label>
+    <input id="u" name="username" autocomplete="username" required autofocus>
+    <label for="p">Contraseña</label>
+    <input id="p" name="password" type="password" autocomplete="current-password" required>
+    <button id="b" type="submit">Ingresar</button>
+    <div class="err" id="e"></div>
+    <div class="hint">Acceso interno de la sede · sesión firmada · PBKDF2<br>
+      Demo: <code>empleado</code> / <code>studio2026</code></div>
+  </form>
+  <script>
+    const f=document.getElementById('f'),b=document.getElementById('b'),e=document.getElementById('e');
+    f.addEventListener('submit',async ev=>{
+      ev.preventDefault(); e.textContent=''; b.disabled=true; b.textContent='Verificando…';
+      try{
+        const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({username:document.getElementById('u').value,password:document.getElementById('p').value})});
+        if(r.ok){ location.href='/'; return; }
+        e.textContent = r.status===401 ? 'Usuario o contraseña incorrectos.' : 'Error ('+r.status+').';
+      }catch(err){ e.textContent='No se pudo conectar.'; }
+      b.disabled=false; b.textContent='Ingresar';
+    });
+  </script>
+</body>
+</html>

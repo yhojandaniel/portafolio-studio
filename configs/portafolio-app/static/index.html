@@ -1,3 +1,174 @@
-<!doctype html><meta charset="utf-8"><title>Portafolio</title>
-<h1>Portafolio — HA local</h1><p>Frontend estatico servido por FastAPI.</p>
-<p>API: <a href="/api/clientes">/api/clientes</a> · <a href="/health">/health</a> · <a href="/metrics">/metrics</a></p>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portafolio Studio · Sede local</title>
+  <style>
+    :root{
+      --bg:#f4f6fb;--surface:#fff;--surface-2:#f8fafc;--border:#e3e8f0;--text:#1a2233;--muted:#64748b;
+      --accent:#0f9d58;--accent-soft:#d8f3e3;--ok:#12b76a;--ok-soft:#d3f5e4;--warn:#f59e0b;--warn-soft:#fdf0d5;
+      --shadow:0 1px 3px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.05);
+    }
+    @media(prefers-color-scheme:dark){:root{--bg:#0b1020;--surface:#141b2e;--surface-2:#0f1626;--border:#26304a;--text:#e6ebff;--muted:#94a3b8;--accent:#3ddc97;--accent-soft:#13351f;--ok:#3ddc97;--ok-soft:#13351f;--warn:#fbbf24;--warn-soft:#3a2c0c;--shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
+    :root[data-theme="dark"]{--bg:#0b1020;--surface:#141b2e;--surface-2:#0f1626;--border:#26304a;--text:#e6ebff;--muted:#94a3b8;--accent:#3ddc97;--accent-soft:#13351f;--ok:#3ddc97;--ok-soft:#13351f;--warn:#fbbf24;--warn-soft:#3a2c0c;--shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}
+    :root[data-theme="light"]{--bg:#f4f6fb;--surface:#fff;--surface-2:#f8fafc;--border:#e3e8f0;--text:#1a2233;--muted:#64748b;--accent:#0f9d58;--accent-soft:#d8f3e3;--ok:#12b76a;--ok-soft:#d3f5e4;--warn:#f59e0b;--warn-soft:#fdf0d5;--shadow:0 1px 3px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.05)}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+    .topbar{display:flex;align-items:center;gap:14px;padding:14px 22px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+    .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#0891b2);display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.1rem;flex:none}
+    .brand b{font-size:1.02rem}.brand span{display:block;font-size:.76rem;color:var(--muted)}
+    .spacer{flex:1}
+    .badge{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:600;border:1px solid var(--border);background:var(--surface-2)}
+    .dot{width:9px;height:9px;border-radius:50%;flex:none}
+    .dot.ok{background:var(--ok);box-shadow:0 0 0 4px var(--ok-soft)}.dot.warn{background:var(--warn);box-shadow:0 0 0 4px var(--warn-soft)}
+    .node{font-size:.74rem;color:var(--muted);font-family:ui-monospace,monospace}
+    .btn{appearance:none;border:1px solid var(--border);background:var(--surface-2);color:var(--text);padding:7px 13px;border-radius:9px;font-size:.83rem;font-weight:600;cursor:pointer}
+    .btn:hover{border-color:var(--accent);color:var(--accent)}
+    .wrap{max-width:1080px;margin:22px auto;padding:0 18px;display:grid;gap:18px;grid-template-columns:1fr}
+    @media(min-width:860px){.wrap{grid-template-columns:1.35fr 1fr}}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+    .card>header{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border)}
+    .card>header h2{margin:0;font-size:.98rem}.card>header .sub{font-size:.78rem;color:var(--muted);margin-left:auto}
+    .card .body{padding:16px 18px}
+    .hero{grid-column:1/-1;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+    .hero .body{flex:1;min-width:260px}.hero h1{margin:0 0 4px;font-size:1.25rem}.hero p{margin:0;color:var(--muted);font-size:.9rem}
+    .offline{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);padding:6px 12px;border-radius:8px;font-size:.8rem;font-weight:700}
+    .src{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:8px;font-size:.78rem;font-weight:600;background:var(--ok-soft);color:var(--ok)}
+    table{width:100%;border-collapse:collapse;font-size:.9rem}
+    th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border)}
+    th{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+    tr:last-child td{border-bottom:0}
+    td.id{font-family:ui-monospace,monospace;color:var(--muted);width:48px}
+    .addbar{display:flex;gap:8px;margin-top:14px}
+    .addbar input{flex:1;padding:9px 11px;border:1px solid var(--border);border-radius:9px;background:var(--surface-2);color:var(--text);font-size:.9rem}
+    .addbar input:focus{outline:none;border-color:var(--accent)}
+    .addbar .btn{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .msg{font-size:.8rem;color:var(--muted);margin-top:8px;min-height:1em}
+    .svc{display:grid;gap:9px}
+    .svc-row{display:flex;align-items:center;gap:11px;padding:9px 11px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)}
+    .svc-row .ico{width:30px;height:30px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:.95rem;flex:none}
+    .svc-row .meta{flex:1;min-width:0}.svc-row .meta b{font-size:.87rem;display:block}.svc-row .meta small{color:var(--muted);font-size:.75rem}
+    .tag{font-size:.68rem;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap}
+    .tag.ok{background:var(--ok-soft);color:var(--ok)}
+    .foot{grid-column:1/-1;color:var(--muted);font-size:.78rem;text-align:center;padding:6px 0 24px}
+    .foot code{font-family:ui-monospace,monospace;color:var(--accent)}
+    .skel{color:var(--muted);font-size:.86rem;padding:8px 2px}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="logo">P</div>
+    <div class="brand"><b>Portafolio Studio</b><span>Estación de trabajo local · sede</span></div>
+    <div class="spacer"></div>
+    <span class="badge" id="dbBadge"><span class="dot warn"></span> comprobando…</span>
+    <span class="node" id="node">nodo: —</span>
+    <span class="badge" id="userChip" style="display:none"><span class="dot ok"></span> <b id="userName"></b></span>
+    <button class="btn" id="logout" style="display:none">Salir</button>
+    <button class="btn" id="theme" title="Tema">◐</button>
+  </div>
+
+  <div class="wrap">
+    <section class="card hero">
+      <div class="body">
+        <h1>Espacio de trabajo — sede</h1>
+        <p>Trabajas directo contra la base de datos del estudio. <b>No depende de internet</b>: aunque el enlace externo caiga, el equipo presencial sigue creando y consultando registros. El nodo cloud recibe estos datos cuando el enlace vuelve.</p>
+      </div>
+      <div class="body" style="text-align:center">
+        <div class="offline">⛓️‍💥 Operativo sin internet</div>
+        <div class="src" id="srcBadge" style="margin-top:10px">PostgreSQL directo</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <header><h2>👥 Cartera de clientes</h2><span class="sub" id="cliMeta">—</span></header>
+      <div class="body">
+        <div id="cliTable" class="skel">Cargando…</div>
+        <form class="addbar" id="addForm">
+          <input id="newName" placeholder="Nuevo cliente (trabajo local)…" autocomplete="off" required>
+          <button class="btn" type="submit">+ Agregar</button>
+        </form>
+        <div class="msg" id="msg"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <header><h2>🗂️ Servicios de la sede</h2></header>
+      <div class="body"><div class="svc" id="svc"></div></div>
+    </section>
+
+    <div class="foot">
+      Nodo local tras HAProxy <code>10.0.50.10</code> · app1/app2 + PostgreSQL <code>vm-db</code> ·
+      trabajo asíncrono: los cambios locales se propagan al cloud vía sync cuando hay enlace.
+    </div>
+  </div>
+
+  <script>
+    const SERVICES = [
+      {i:"🎨",n:"Portafolio de proyectos",d:"FastAPI ×2 · HAProxy HA"},
+      {i:"🗄️",n:"Cartera de clientes",d:"PostgreSQL 14 · vm-db (directo)"},
+      {i:"🪪",n:"Cuentas del equipo",d:"OpenLDAP · vm-infra"},
+      {i:"📁",n:"Archivos de proyectos",d:"Samba (SMB) · vm-nas / RAID1"},
+      {i:"💽",n:"Almacenamiento",d:"NFS · vm-nas"},
+      {i:"🌐",n:"DNS + DHCP",d:"bind9 · isc-dhcp · vm-infra"},
+      {i:"🔐",n:"Entrega a clientes",d:"FTPS cifrado · vm-infra"},
+      {i:"📊",n:"Observabilidad",d:"Prometheus + Grafana · vm-infra"},
+      {i:"🛡️",n:"Seguridad",d:"ufw · fail2ban · PKI propia"},
+    ];
+    const $ = s => document.querySelector(s);
+
+    async function api(path, opts){
+      const r = await fetch(path, opts);
+      if(r.status === 401){ location.href = '/login'; throw new Error('401'); }
+      return r;
+    }
+    async function loadMe(){
+      try{ const d = await (await api('/api/me')).json();
+        $("#userName").textContent = d.user; $("#userChip").style.display=''; $("#logout").style.display=''; }catch(e){}
+    }
+    function renderServices(){
+      $("#svc").innerHTML = SERVICES.map(s=>`
+        <div class="svc-row"><div class="ico">${s.i}</div>
+          <div class="meta"><b>${s.n}</b><small>${s.d}</small></div>
+          <span class="tag ok">LOCAL</span></div>`).join("");
+    }
+    async function loadStatus(){
+      try{
+        const s = await (await api('/api/status')).json();
+        $("#node").textContent = 'nodo: ' + (s.node||'—');
+        const up = s.db === 'up';
+        $("#dbBadge").innerHTML = `<span class="dot ${up?'ok':'warn'}"></span> ${up?'Sede local · PostgreSQL':'BD no disponible'}`;
+        $("#srcBadge").textContent = up ? `${s.source} · ${s.registros} registros` : (s.source||'BD no disponible');
+      }catch(e){ $("#dbBadge").innerHTML = '<span class="dot warn"></span> sin datos'; }
+    }
+    async function loadClientes(){
+      $("#cliTable").className='skel'; $("#cliTable").textContent='Cargando…';
+      try{
+        const d = await (await api('/api/clientes')).json();
+        const rows = d.clientes||[];
+        $("#cliMeta").textContent = d.source || '';
+        $("#cliTable").className='';
+        $("#cliTable").innerHTML = `<table><thead><tr><th>ID</th><th>Nombre</th></tr></thead><tbody>${
+          rows.map(c=>`<tr><td class="id">${c.id}</td><td>${c.nombre}</td></tr>`).join('')}</tbody></table>`;
+      }catch(e){ $("#cliTable").textContent='BD no disponible.'; }
+    }
+    $("#addForm").addEventListener('submit', async ev=>{
+      ev.preventDefault();
+      const name = $("#newName").value.trim(); if(!name) return;
+      $("#msg").textContent = 'Guardando en la sede…';
+      try{
+        const r = await api('/api/clientes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:name})});
+        const d = await r.json();
+        if(d.ok){ $("#msg").textContent = `✓ "${d.nombre}" agregado (id ${d.id}) por ${d.por}`; $("#newName").value=''; loadClientes(); loadStatus(); }
+        else { $("#msg").textContent = 'Error: ' + (d.error||'no se pudo guardar'); }
+      }catch(e){ $("#msg").textContent = 'Error de conexión con la BD.'; }
+    });
+    $("#logout").onclick = async ()=>{ try{ await fetch('/api/logout',{method:'POST'});}catch(e){} location.href='/login'; };
+    $("#theme").onclick = ()=>{ const c=document.documentElement.getAttribute('data-theme');
+      document.documentElement.setAttribute('data-theme', c==='dark'?'light':(c==='light'?'dark':(matchMedia('(prefers-color-scheme:dark)').matches?'light':'dark'))); };
+
+    renderServices(); loadMe(); loadStatus(); loadClientes();
+    setInterval(loadStatus, 5000);
+  </script>
+</body>
+</html>

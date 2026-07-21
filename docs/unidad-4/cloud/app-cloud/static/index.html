@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portafolio Studio · Plataforma Empresarial</title>
+  <style>
+    :root{
+      --bg:#f4f6fb; --surface:#ffffff; --surface-2:#f8fafc; --border:#e3e8f0;
+      --text:#1a2233; --muted:#64748b; --accent:#3b5bdb; --accent-soft:#e7ecfd;
+      --ok:#12b76a; --ok-soft:#d3f5e4; --warn:#f59e0b; --warn-soft:#fdf0d5;
+      --shadow:0 1px 3px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.05);
+    }
+    @media (prefers-color-scheme:dark){:root{
+      --bg:#0b1020; --surface:#141b2e; --surface-2:#0f1626; --border:#26304a;
+      --text:#e6ebff; --muted:#94a3b8; --accent:#7d94ff; --accent-soft:#1c2748;
+      --ok:#3ddc97; --ok-soft:#13351f; --warn:#fbbf24; --warn-soft:#3a2c0c;
+      --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    }}
+    :root[data-theme="dark"]{--bg:#0b1020;--surface:#141b2e;--surface-2:#0f1626;--border:#26304a;--text:#e6ebff;--muted:#94a3b8;--accent:#7d94ff;--accent-soft:#1c2748;--ok:#3ddc97;--ok-soft:#13351f;--warn:#fbbf24;--warn-soft:#3a2c0c;--shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);}
+    :root[data-theme="light"]{--bg:#f4f6fb;--surface:#fff;--surface-2:#f8fafc;--border:#e3e8f0;--text:#1a2233;--muted:#64748b;--accent:#3b5bdb;--accent-soft:#e7ecfd;--ok:#12b76a;--ok-soft:#d3f5e4;--warn:#f59e0b;--warn-soft:#fdf0d5;--shadow:0 1px 3px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.05);}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+    .topbar{display:flex;align-items:center;gap:14px;padding:14px 22px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+    .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#8b5cf6);display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.1rem;flex:none}
+    .brand b{font-size:1.02rem}
+    .brand span{display:block;font-size:.76rem;color:var(--muted)}
+    .spacer{flex:1}
+    .badge{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:600;border:1px solid var(--border);background:var(--surface-2)}
+    .dot{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 0 3px transparent}
+    .dot.ok{background:var(--ok);box-shadow:0 0 0 4px var(--ok-soft)}
+    .dot.warn{background:var(--warn);box-shadow:0 0 0 4px var(--warn-soft)}
+    .node{font-size:.74rem;color:var(--muted);font-family:ui-monospace,monospace}
+    .wrap{max-width:1080px;margin:22px auto;padding:0 18px;display:grid;gap:18px;grid-template-columns:1fr;}
+    @media(min-width:860px){.wrap{grid-template-columns:1.35fr 1fr}}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+    .card>header{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border)}
+    .card>header h2{margin:0;font-size:.98rem}
+    .card>header .sub{font-size:.78rem;color:var(--muted);margin-left:auto}
+    .card .body{padding:16px 18px}
+    .hero{grid-column:1/-1;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+    .hero .body{flex:1;min-width:260px}
+    .hero h1{margin:0 0 4px;font-size:1.25rem}
+    .hero p{margin:0;color:var(--muted);font-size:.9rem}
+    .src{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:8px;font-size:.78rem;font-weight:600}
+    .src.on{background:var(--ok-soft);color:var(--ok)}
+    .src.fb{background:var(--warn-soft);color:var(--warn)}
+    table{width:100%;border-collapse:collapse;font-size:.9rem}
+    th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border)}
+    th{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+    tr:last-child td{border-bottom:0}
+    td.id{font-family:ui-monospace,monospace;color:var(--muted);width:48px}
+    .btn{appearance:none;border:1px solid var(--border);background:var(--surface-2);color:var(--text);padding:7px 13px;border-radius:9px;font-size:.83rem;font-weight:600;cursor:pointer}
+    .btn:hover{border-color:var(--accent);color:var(--accent)}
+    .svc{display:grid;gap:9px}
+    .svc-row{display:flex;align-items:center;gap:11px;padding:9px 11px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)}
+    .svc-row .ico{width:30px;height:30px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:.95rem;flex:none}
+    .svc-row .meta{flex:1;min-width:0}
+    .svc-row .meta b{font-size:.87rem;display:block}
+    .svc-row .meta small{color:var(--muted);font-size:.75rem}
+    .tag{font-size:.68rem;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap}
+    .tag.remote{background:var(--ok-soft);color:var(--ok)}
+    .tag.local{background:var(--surface);color:var(--muted);border:1px solid var(--border)}
+    .foot{grid-column:1/-1;color:var(--muted);font-size:.78rem;text-align:center;padding:6px 0 24px}
+    .foot code{font-family:ui-monospace,monospace;color:var(--accent)}
+    .skel{color:var(--muted);font-size:.86rem;padding:8px 2px}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="logo">P</div>
+    <div class="brand"><b>Portafolio Studio</b><span>Estudio creativo · espacio de trabajo remoto</span></div>
+    <div class="spacer"></div>
+    <span class="badge" id="bridge"><span class="dot warn"></span> comprobando…</span>
+    <span class="node" id="node">nodo: —</span>
+    <span class="badge" id="userChip" style="display:none"><span class="dot ok"></span> <b id="userName"></b></span>
+    <button class="btn" id="logout" title="Cerrar sesión" style="display:none">Salir</button>
+    <button class="btn" id="theme" title="Tema">◐</button>
+  </div>
+
+  <div class="wrap">
+    <section class="card hero">
+      <div class="body">
+        <h1>Bienvenido a tu espacio de trabajo</h1>
+        <p>Accede a los proyectos, la cartera de clientes y los archivos del estudio desde cualquier lugar, a través del <b>nodo puente en la nube</b> (HTTPS, self-healing). Los servicios internos permanecen protegidos en la red del estudio.</p>
+      </div>
+      <div class="body" style="text-align:center">
+        <div class="src" id="srcBadge"><span class="dot warn"></span> origen de datos</div>
+        <div class="node" id="synced" style="margin-top:8px">—</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <header>
+        <h2>👥 Cartera de clientes</h2>
+        <span class="sub" id="cliMeta">—</span>
+      </header>
+      <div class="body">
+        <div id="cliTable" class="skel">Cargando clientes…</div>
+        <div style="margin-top:12px"><button class="btn" onclick="loadClientes()">↻ Actualizar</button></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <header><h2>🗂️ Directorio de servicios</h2></header>
+      <div class="body"><div class="svc" id="svc"></div></div>
+    </section>
+
+    <div class="foot">
+      Sede on-premise <code>10.0.50.0/24</code> · Nodo puente AWS · k3s + TLS Let's Encrypt ·
+      la continuidad operativa está garantizada en local aunque caiga internet.
+    </div>
+  </div>
+
+  <script>
+    // Directorio real del cluster. remote=accesible por este portal; local=servicio interno de la sede.
+    const SERVICES = [
+      {i:"🎨",n:"Portafolio de proyectos",d:"App del estudio · FastAPI ×2 · HAProxy HA",r:true},
+      {i:"🗄️",n:"Cartera de clientes",d:"PostgreSQL 14 · vm-db (vía puente)",r:true},
+      {i:"🌐",n:"DNS interno",d:"bind9 · vm-infra",r:false},
+      {i:"📡",n:"DHCP",d:"isc-dhcp-server · vm-infra",r:false},
+      {i:"🪪",n:"Cuentas del equipo",d:"OpenLDAP · vm-infra",r:false},
+      {i:"📁",n:"Archivos de proyectos",d:"Samba (SMB) · vm-nas / RAID1",r:false},
+      {i:"💽",n:"Almacenamiento",d:"NFS · vm-nas",r:false},
+      {i:"🔐",n:"Entrega a clientes",d:"FTPS cifrado (vsftpd) · vm-infra",r:false},
+      {i:"📊",n:"Observabilidad",d:"Prometheus + Grafana · vm-infra",r:false},
+      {i:"🛡️",n:"Seguridad perimetral",d:"ufw · fail2ban · PKI propia",r:false},
+    ];
+
+    const $ = s => document.querySelector(s);
+
+    // fetch con guardia de sesión: 401 -> vuelve al login
+    async function api(path, opts){
+      const r = await fetch(path, opts);
+      if(r.status === 401){ location.href = '/login'; throw new Error('401'); }
+      return r;
+    }
+
+    async function loadMe(){
+      try{
+        const r = await api('/api/me'); const d = await r.json();
+        $("#userName").textContent = d.user;
+        $("#userChip").style.display = '';
+        $("#logout").style.display = '';
+      }catch(e){}
+    }
+
+    $ && (window.doLogout = async ()=>{
+      try{ await fetch('/api/logout',{method:'POST'}); }catch(e){}
+      location.href = '/login';
+    });
+
+    function renderServices(){
+      $("#svc").innerHTML = SERVICES.map(s=>`
+        <div class="svc-row">
+          <div class="ico">${s.i}</div>
+          <div class="meta"><b>${s.n}</b><small>${s.d}</small></div>
+          <span class="tag ${s.r?'remote':'local'}">${s.r?'REMOTO':'INTERNO'}</span>
+        </div>`).join("");
+    }
+
+    async function loadStatus(){
+      try{
+        const r = await api('/api/status'); const s = await r.json();
+        $("#node").textContent = 'nodo: ' + (s.node||'—');
+        const up = s.bridge === 'up';
+        $("#bridge").innerHTML = `<span class="dot ${up?'ok':'warn'}"></span> ${up?'Sede on-premise conectada':'Modo autónomo (fallback)'}`;
+        const sb = $("#srcBadge");
+        sb.className = 'src ' + (up?'on':'fb');
+        sb.innerHTML = `<span class="dot ${up?'ok':'warn'}"></span> ${s.source||'—'}`;
+        $("#synced").textContent = up
+          ? `sincronizado hace ${s.age_seconds ?? '?'} s · ${s.registros ?? '?'} registros`
+          : 'sirviendo copia local (sede no disponible)';
+      }catch(e){ $("#bridge").innerHTML = '<span class="dot warn"></span> sin conexión'; }
+    }
+
+    async function loadClientes(){
+      $("#cliTable").className='skel'; $("#cliTable").textContent='Cargando clientes…';
+      try{
+        const r = await api('/api/clientes'); const d = await r.json();
+        const rows = d.clientes||[];
+        $("#cliMeta").textContent = d.source || '';
+        $("#cliTable").className='';
+        $("#cliTable").innerHTML = `<table><thead><tr><th>ID</th><th>Nombre</th></tr></thead><tbody>${
+          rows.map(c=>`<tr><td class="id">${c.id}</td><td>${c.nombre}</td></tr>`).join('')
+        }</tbody></table>`;
+      }catch(e){ $("#cliTable").textContent='No se pudo cargar (servicio no disponible).'; }
+    }
+
+    $("#theme").onclick = ()=>{
+      const cur = document.documentElement.getAttribute('data-theme');
+      const next = cur==='dark'?'light':(cur==='light'?'dark':(matchMedia('(prefers-color-scheme:dark)').matches?'light':'dark'));
+      document.documentElement.setAttribute('data-theme', next);
+    };
+
+    document.getElementById('logout').onclick = window.doLogout;
+    renderServices(); loadMe(); loadStatus(); loadClientes();
+    setInterval(loadStatus, 5000);
+  </script>
+</body>
+</html>

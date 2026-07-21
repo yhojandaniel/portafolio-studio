@@ -1,9 +1,11 @@
 services:
   portafolio:
     build: .
-    image: portafolio-app:1.0
+    image: portafolio-app:2.0
     restart: unless-stopped
     environment:
       DATABASE_URL: "postgresql://port_app:CAMBIAR_ESTA_CLAVE@10.0.50.30:5432/portafolio"
+      # MISMO valor en app1 y app2 para que HAProxy balancee sesiones entre ambos.
+      SESSION_SECRET: "GENERAR_CON_openssl_rand_hex_32"
     ports:
       - "8000:8000"

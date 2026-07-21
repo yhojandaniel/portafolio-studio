@@ -12,3 +12,11 @@ configs/autoinstall/*/user-data
 *.img
 seed-*.iso
 *.swp
+__pycache__/
+*.pyc
+
+# Secretos AWS (demo cloud Unidad IV): key privada e IDs de recursos
+*.pem
+cloud-state.env
+docs/unidad-4/cloud/portafolio.tar
+docs/unidad-4/cloud/secrets.env
