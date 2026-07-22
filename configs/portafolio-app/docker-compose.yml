@@ -7,5 +7,13 @@ services:
       DATABASE_URL: "postgresql://port_app:CAMBIAR_ESTA_CLAVE@10.0.50.30:5432/portafolio"
       # MISMO valor en app1 y app2 para que HAProxy balancee sesiones entre ambos.
       SESSION_SECRET: "GENERAR_CON_openssl_rand_hex_32"
+      FILES_DIR: "/data/files"
+      MAX_UPLOAD_MB: "50"
+      # cada cuántos segundos se mide el estado real del enlace con la puerta pública
+      SONDA_INTERVALO: "5"
+    volumes:
+      # NAS: export NFS de vm-nas (RAID1) montado en el host de la VM por
+      # scripts/setup-nas-app.sh. app1 y app2 comparten el MISMO directorio.
+      - /srv/nas/portafolio:/data/files
     ports:
       - "8000:8000"
