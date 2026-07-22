@@ -24,16 +24,25 @@ OPTS=(-i "$KEY" -o StrictHostKeyChecking=no -o ExitOnForwardFailure=yes
       -o ServerAliveInterval=15 -o ServerAliveCountMax=3
       -N -R "${CLOUD_PORT}:${SEDE}" "ubuntu@${EIP}")
 
+# Antes de conectar, libera un listener zombi de :CLOUD_PORT en el EC2 (queda si un
+# túnel anterior murió abruptamente y sshd aún no lo reapó). Evita el
+# "remote port forwarding failed for listen port".
+pre_clear(){
+    ssh -i "$KEY" -o StrictHostKeyChecking=no -o ConnectTimeout=6 "ubuntu@${EIP}" \
+        "sudo fuser -k ${CLOUD_PORT}/tcp >/dev/null 2>&1 || true" 2>/dev/null || true
+}
+
 if [ "${1:-}" = "--once" ]; then
     echo "Túnel sede($SEDE) -> cloud:$CLOUD_PORT (un intento). Ctrl-C = simular corte."
+    pre_clear
     exec ssh "${OPTS[@]}"
 fi
 
 echo "Túnel PLATAFORMA activo: sede($SEDE) -> cloud($EIP):$CLOUD_PORT"
 echo "Reconecta solo. Ctrl-C para simular 'sin internet' (cloud cae a fallback read-only)."
 while true; do
+    pre_clear
     ssh "${OPTS[@]}" || true
     echo "[$(date +%T)] túnel caído; reintento en 5s…"
-    for _ in 1 2 3 4 5; do :; done
     sleep 5 2>/dev/null || true
 done
