@@ -1,6 +1,7 @@
 import os, json, socket, sqlite3, datetime, hashlib, hmac, base64, time
 from fastapi import FastAPI, Request, HTTPException, Depends
 from fastapi.responses import JSONResponse, FileResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 # Variante CLOUD-PUENTE del Portafolio, con autenticación.
@@ -9,6 +10,7 @@ from pydantic import BaseModel
 #     contraseñas con PBKDF2-HMAC-SHA256 (salt por usuario).
 DATA_DIR = os.environ.get("DATA_DIR", "/data")
 JSON_PATH = os.path.join(DATA_DIR, "clientes.json")   # lo deja bridge-sync.sh
+FILES_JSON = os.path.join(DATA_DIR, "archivos.json")  # inventario del NAS (sync)
 DB_PATH = os.path.join(DATA_DIR, "portafolio.db")     # fallback local
 STATIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
 NODE = socket.gethostname()
@@ -120,7 +122,9 @@ def me(user: str = Depends(current_user)):
 # ---- Salud (pública: liveness/readiness de k3s) ---------------------------
 @app.get("/health")
 def health():
-    return {"status": "ok", "node": NODE}
+    # "site":"cloud" delata que responde el respaldo: si la sede ve esto al consultar
+    # la puerta pública, sabe que el túnel se cayó y la puerta conmutó aquí.
+    return {"status": "ok", "site": "cloud", "node": NODE}
 
 
 # ---- Datos (protegidos) ---------------------------------------------------
@@ -131,6 +135,12 @@ def _read_sync():
         return payload.get("clientes", []), payload.get("synced_at")
     except (FileNotFoundError, json.JSONDecodeError):
         return None
+
+
+# Si esta app responde, es porque nginx NO pudo usar el túnel (somos el respaldo).
+# Aun así el JSON sincronizado puede ser reciente o llevar horas parado: pasado este
+# umbral la copia se declara vieja en vez de fingir que la sede sigue conectada.
+STALE_S = int(os.environ.get("SYNC_STALE_SECONDS", "150"))
 
 
 @app.get("/api/status")
@@ -144,8 +154,12 @@ def status(user: str = Depends(current_user)):
                          - datetime.datetime.fromisoformat(ts)).total_seconds())
         except Exception:
             pass
-        return {"bridge": "up", "source": "on-premise (vm-db)", "synced_at": ts,
-                "age_seconds": age, "registros": len(clientes), "node": NODE}
+        fresco = age is not None and age <= STALE_S
+        return {"bridge": "up" if fresco else "stale",
+                "source": ("on-premise (vm-db)" if fresco
+                           else "copia de la sede (sin sincronizar)"),
+                "synced_at": ts, "age_seconds": age, "stale_after": STALE_S,
+                "registros": len(clientes), "node": NODE}
     return {"bridge": "down", "source": "cloud-fallback (SQLite)", "node": NODE}
 
 
@@ -166,6 +180,44 @@ def clientes(user: str = Depends(current_user)):
         return JSONResponse(status_code=503, content={"node": NODE, "error": str(e)})
 
 
+# ---- Archivos del NAS (solo lectura en este nodo) -------------------------
+# Con el enlace ARRIBA el remoto no llega aquí: la puerta nginx lo lleva por el
+# túnel a la app de la sede, que sí escribe en el NAS (RAID1 de vm-nas).
+# Este nodo es el FALLBACK: solo muestra el inventario que dejó bridge-sync.sh,
+# porque sin enlace no hay forma de escribir en el NAS sin arriesgar dos verdades.
+@app.get("/api/archivos")
+def archivos(user: str = Depends(current_user)):
+    try:
+        with open(FILES_JSON) as f:
+            payload = json.load(f)
+        return {"node": NODE, "modo": "solo-lectura",
+                "nas": {"montado": False, "escribible": False,
+                        "origen": "inventario sincronizado desde la sede (vm-nas)",
+                        "synced_at": payload.get("synced_at")},
+                "archivos": payload.get("archivos", [])}
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {"node": NODE, "modo": "solo-lectura",
+                "nas": {"montado": False, "escribible": False,
+                        "origen": "sin inventario (sede nunca sincronizada)"},
+                "archivos": []}
+
+
+@app.post("/api/archivos")
+def subir_bloqueado(user: str = Depends(current_user)):
+    # Regla single-writer: el NAS solo se escribe desde la sede.
+    return JSONResponse(status_code=503, content={
+        "error": "Enlace con la sede caído: el nodo de respaldo es de solo lectura. "
+                 "El archivo se podrá subir cuando el enlace vuelva.",
+        "node": NODE})
+
+
+@app.get("/api/archivos/{nombre}")
+def descarga_bloqueada(nombre: str, user: str = Depends(current_user)):
+    return JSONResponse(status_code=503, content={
+        "error": "El contenido vive en el NAS de la sede; con el enlace caído solo se "
+                 "puede consultar el inventario.", "archivo": nombre, "node": NODE})
+
+
 # ---- Páginas --------------------------------------------------------------
 @app.get("/login")
 def login_page():
@@ -178,3 +230,8 @@ def root(request: Request):
     if tok and read_token(tok):
         return FileResponse(os.path.join(STATIC, "index.html"))
     return RedirectResponse("/login", status_code=302)
+
+
+# Recursos estáticos del portal (maqueta 3D de la red). Solo código de interfaz,
+# sin datos: se sirve sin sesión, igual que la página de login.
+app.mount("/static", StaticFiles(directory=STATIC), name="static")
