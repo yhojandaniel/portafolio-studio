@@ -6,196 +6,465 @@
   <title>Portafolio Studio · Plataforma Empresarial</title>
   <style>
     :root{
-      --bg:#f4f6fb; --surface:#ffffff; --surface-2:#f8fafc; --border:#e3e8f0;
-      --text:#1a2233; --muted:#64748b; --accent:#3b5bdb; --accent-soft:#e7ecfd;
-      --ok:#12b76a; --ok-soft:#d3f5e4; --warn:#f59e0b; --warn-soft:#fdf0d5;
+      --bg:#f4f6fb;--surface:#fff;--surface-2:#f8fafc;--border:#e3e8f0;--text:#1a2233;--muted:#64748b;
+      --accent:#3b5bdb;--accent-soft:#e7ecfd;--ok:#12b76a;--ok-soft:#d3f5e4;--warn:#f59e0b;--warn-soft:#fdf0d5;
+      --info:#3b5bdb;--info-soft:#e7ecfd;--danger:#e5484d;
       --shadow:0 1px 3px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.05);
     }
-    @media (prefers-color-scheme:dark){:root{
-      --bg:#0b1020; --surface:#141b2e; --surface-2:#0f1626; --border:#26304a;
-      --text:#e6ebff; --muted:#94a3b8; --accent:#7d94ff; --accent-soft:#1c2748;
-      --ok:#3ddc97; --ok-soft:#13351f; --warn:#fbbf24; --warn-soft:#3a2c0c;
-      --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
-    }}
-    :root[data-theme="dark"]{--bg:#0b1020;--surface:#141b2e;--surface-2:#0f1626;--border:#26304a;--text:#e6ebff;--muted:#94a3b8;--accent:#7d94ff;--accent-soft:#1c2748;--ok:#3ddc97;--ok-soft:#13351f;--warn:#fbbf24;--warn-soft:#3a2c0c;--shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);}
-    :root[data-theme="light"]{--bg:#f4f6fb;--surface:#fff;--surface-2:#f8fafc;--border:#e3e8f0;--text:#1a2233;--muted:#64748b;--accent:#3b5bdb;--accent-soft:#e7ecfd;--ok:#12b76a;--ok-soft:#d3f5e4;--warn:#f59e0b;--warn-soft:#fdf0d5;--shadow:0 1px 3px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.05);}
+    @media(prefers-color-scheme:dark){:root{--bg:#0b1020;--surface:#141b2e;--surface-2:#0f1626;--border:#26304a;--text:#e6ebff;--muted:#94a3b8;--accent:#7d94ff;--accent-soft:#1c2748;--ok:#3ddc97;--ok-soft:#13351f;--warn:#fbbf24;--warn-soft:#3a2c0c;--info:#7d94ff;--info-soft:#1c2748;--danger:#ff6b6e;--shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
+    :root[data-theme="dark"]{--bg:#0b1020;--surface:#141b2e;--surface-2:#0f1626;--border:#26304a;--text:#e6ebff;--muted:#94a3b8;--accent:#7d94ff;--accent-soft:#1c2748;--ok:#3ddc97;--ok-soft:#13351f;--warn:#fbbf24;--warn-soft:#3a2c0c;--info:#7d94ff;--info-soft:#1c2748;--danger:#ff6b6e;--shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}
+    :root[data-theme="light"]{--bg:#f4f6fb;--surface:#fff;--surface-2:#f8fafc;--border:#e3e8f0;--text:#1a2233;--muted:#64748b;--accent:#3b5bdb;--accent-soft:#e7ecfd;--ok:#12b76a;--ok-soft:#d3f5e4;--warn:#f59e0b;--warn-soft:#fdf0d5;--info:#3b5bdb;--info-soft:#e7ecfd;--danger:#e5484d;--shadow:0 1px 3px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.05)}
     *{box-sizing:border-box}
     body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
-    .topbar{display:flex;align-items:center;gap:14px;padding:14px 22px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+
+    .topbar{display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20;flex-wrap:wrap}
     .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#8b5cf6);display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.1rem;flex:none}
-    .brand b{font-size:1.02rem}
-    .brand span{display:block;font-size:.76rem;color:var(--muted)}
+    .brand b{font-size:1.02rem}.brand span{display:block;font-size:.75rem;color:var(--muted)}
     .spacer{flex:1}
-    .badge{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:600;border:1px solid var(--border);background:var(--surface-2)}
-    .dot{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 0 3px transparent}
-    .dot.ok{background:var(--ok);box-shadow:0 0 0 4px var(--ok-soft)}
-    .dot.warn{background:var(--warn);box-shadow:0 0 0 4px var(--warn-soft)}
-    .node{font-size:.74rem;color:var(--muted);font-family:ui-monospace,monospace}
-    .wrap{max-width:1080px;margin:22px auto;padding:0 18px;display:grid;gap:18px;grid-template-columns:1fr;}
-    @media(min-width:860px){.wrap{grid-template-columns:1.35fr 1fr}}
-    .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
-    .card>header{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border)}
-    .card>header h2{margin:0;font-size:.98rem}
-    .card>header .sub{font-size:.78rem;color:var(--muted);margin-left:auto}
-    .card .body{padding:16px 18px}
-    .hero{grid-column:1/-1;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-    .hero .body{flex:1;min-width:260px}
-    .hero h1{margin:0 0 4px;font-size:1.25rem}
-    .hero p{margin:0;color:var(--muted);font-size:.9rem}
-    .src{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:8px;font-size:.78rem;font-weight:600}
-    .src.on{background:var(--ok-soft);color:var(--ok)}
-    .src.fb{background:var(--warn-soft);color:var(--warn)}
-    table{width:100%;border-collapse:collapse;font-size:.9rem}
-    th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border)}
-    th{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-    tr:last-child td{border-bottom:0}
-    td.id{font-family:ui-monospace,monospace;color:var(--muted);width:48px}
-    .btn{appearance:none;border:1px solid var(--border);background:var(--surface-2);color:var(--text);padding:7px 13px;border-radius:9px;font-size:.83rem;font-weight:600;cursor:pointer}
+    .badge{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:600;border:1px solid var(--border);background:var(--surface-2);white-space:nowrap}
+    .dot{width:9px;height:9px;border-radius:50%;flex:none}
+    .dot.ok{background:var(--ok);box-shadow:0 0 0 4px var(--ok-soft)}.dot.warn{background:var(--warn);box-shadow:0 0 0 4px var(--warn-soft)}
+    .node{font-size:.72rem;color:var(--muted);font-family:ui-monospace,monospace}
+    .btn{appearance:none;border:1px solid var(--border);background:var(--surface-2);color:var(--text);padding:8px 13px;border-radius:9px;font-size:.83rem;font-weight:600;cursor:pointer;white-space:nowrap}
     .btn:hover{border-color:var(--accent);color:var(--accent)}
-    .svc{display:grid;gap:9px}
-    .svc-row{display:flex;align-items:center;gap:11px;padding:9px 11px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)}
-    .svc-row .ico{width:30px;height:30px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:.95rem;flex:none}
-    .svc-row .meta{flex:1;min-width:0}
-    .svc-row .meta b{font-size:.87rem;display:block}
-    .svc-row .meta small{color:var(--muted);font-size:.75rem}
-    .tag{font-size:.68rem;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap}
-    .tag.remote{background:var(--ok-soft);color:var(--ok)}
-    .tag.local{background:var(--surface);color:var(--muted);border:1px solid var(--border)}
-    .foot{grid-column:1/-1;color:var(--muted);font-size:.78rem;text-align:center;padding:6px 0 24px}
+    .btn.ghost{background:transparent}
+
+    .wrap{max-width:1260px;margin:20px auto;padding:0 18px;display:grid;gap:16px;grid-template-columns:1fr}
+    @media(min-width:1040px){.wrap{grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr)}.col-main{grid-column:1}.col-side{grid-column:2;align-self:start;position:sticky;top:76px}}
+    .col-main,.col-side{display:grid;gap:16px;min-width:0}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+    .card>header{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+    .card>header h2{margin:0;font-size:.95rem}
+    .card>header .sub{font-size:.75rem;color:var(--muted);margin-left:auto;text-align:right}
+    .card .body{padding:14px 16px}
+
+    .hero{grid-column:1/-1;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);display:grid;gap:14px}
+    .hero h1{margin:0;font-size:1.15rem}
+    .hero p{margin:4px 0 0;color:var(--muted);font-size:.86rem;max-width:70ch}
+    .kpis{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(min-width:720px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .kpi{padding:11px 13px;border:1px solid var(--border);border-radius:11px;background:var(--surface-2)}
+    .kpi b{display:block;font-size:1.28rem;line-height:1.2;font-variant-numeric:tabular-nums}
+    .kpi small{color:var(--muted);font-size:.73rem;text-transform:uppercase;letter-spacing:.04em}
+    .pill{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:8px;font-size:.76rem;font-weight:700}
+    .pill.on{background:var(--ok-soft);color:var(--ok)}
+    .pill.fb{background:var(--warn-soft);color:var(--warn)}
+
+    .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:11px 16px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+    .search{flex:1;min-width:170px;position:relative}
+    .search input{width:100%;padding:8px 11px 8px 32px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);font-size:.86rem}
+    .search::before{content:"🔎";position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:.8rem;opacity:.6}
+    .search input:focus,select:focus{outline:none;border-color:var(--accent)}
+    .toolbar select{padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);font-size:.84rem}
+
+    .tablebox{max-height:min(52vh,440px);overflow:auto}
+    table{width:100%;border-collapse:collapse;font-size:.86rem}
+    thead th{position:sticky;top:0;background:var(--surface);z-index:1;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:9px 12px;border-bottom:1px solid var(--border);white-space:nowrap}
+    tbody td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+    tbody tr:hover{background:var(--surface-2)}
+    tbody tr:last-child td{border-bottom:0}
+    td.id{font-family:ui-monospace,monospace;color:var(--muted);width:42px}
+    .num{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .sec{color:var(--muted);font-size:.75rem;display:block;margin-top:1px}
+    .tag{display:inline-block;font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;text-transform:capitalize}
+    .tag.activo{background:var(--ok-soft);color:var(--ok)}
+    .tag.entregado{background:var(--info-soft);color:var(--info)}
+    .tag.pausado,.tag.prospecto{background:var(--warn-soft);color:var(--warn)}
+    @media(max-width:700px){
+      .tablebox{max-height:none}
+      table,thead,tbody,tr,td{display:block;width:100%}
+      thead{display:none}
+      tbody tr{border:1px solid var(--border);border-radius:11px;margin-bottom:9px;padding:9px 11px;background:var(--surface-2)}
+      tbody td{border:0;padding:3px 0;display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+      tbody td::before{content:attr(data-l);color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;flex:none;padding-top:2px}
+      td.id{width:auto}
+    }
+    .empty{color:var(--muted);font-size:.85rem;padding:22px 14px;text-align:center}
+
+    .ro{display:flex;gap:9px;align-items:flex-start;background:var(--warn-soft);color:var(--warn);padding:11px 13px;border-radius:11px;font-size:.82rem;font-weight:600}
+    .flist{display:grid;gap:8px;margin-top:12px}
+    .frow{display:flex;align-items:center;gap:11px;padding:9px 11px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)}
+    .frow .fico{width:32px;height:32px;border-radius:9px;background:var(--info-soft);color:var(--info);display:grid;place-items:center;flex:none;font-size:.95rem}
+    .frow .fmeta{flex:1;min-width:0}
+    .frow .fmeta b{display:block;font-size:.85rem;word-break:break-all}
+    .frow .fmeta small{color:var(--muted);font-size:.72rem}
+    .lock{color:var(--muted);font-size:.9rem;flex:none}
+
+    .svc{display:grid;gap:8px}
+    .svc-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)}
+    .svc-row .ico{width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:.9rem;flex:none}
+    .svc-row .meta{flex:1;min-width:0}.svc-row .meta b{font-size:.83rem;display:block}.svc-row .meta small{color:var(--muted);font-size:.72rem}
+    .chip{font-size:.65rem;font-weight:700;padding:3px 8px;border-radius:6px}
+    .chip.remote{background:var(--ok-soft);color:var(--ok)}
+    .chip.local{background:var(--surface);color:var(--muted);border:1px solid var(--border)}
+
+    /* ---- navegación entre vistas ---- */
+    .nav{display:flex;gap:4px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:3px}
+    .nav button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.83rem;font-weight:600;padding:6px 13px;border-radius:8px;cursor:pointer;white-space:nowrap}
+    .nav button:hover{color:var(--text)}
+    .nav button.on{background:var(--accent);color:#fff}
+    .view{display:none}
+    .view.on{display:block}
+
+    /* ---- vista dedicada de la maqueta ---- */
+    .redview{max-width:1500px;margin:16px auto;padding:0 18px;display:grid;gap:14px;grid-template-columns:1fr}
+    @media(min-width:1000px){.redview{grid-template-columns:minmax(0,1fr) 310px}}
+    .redstage{position:relative;background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+    .redstage canvas{display:block;width:100%;height:calc(100vh - 168px);min-height:420px;touch-action:none;color:var(--text)}
+    .redstage .hud{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:6px;align-items:stretch;z-index:2}
+    .redstage .hud .btn{padding:6px 11px;font-size:.76rem;background:var(--surface);opacity:.95;text-align:left;box-shadow:var(--shadow)}
+    .redside{display:grid;gap:12px;align-content:start}
+    .redside .card .body{padding:13px 15px}
+    .devlist{display:grid;gap:6px;max-height:290px;overflow:auto}
+    .devlist button{display:flex;gap:9px;align-items:center;width:100%;text-align:left;border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:9px;padding:7px 9px;cursor:pointer;font:inherit;font-size:.81rem}
+    .devlist button:hover,.devlist button.on{border-color:var(--accent);color:var(--accent)}
+    .devlist small{display:block;color:var(--muted);font-family:ui-monospace,monospace;font-size:.7rem}
+
+    /* ---- maqueta 3D de la red ---- */
+    .net3d{position:relative;background:linear-gradient(180deg,var(--surface-2),var(--surface));border-radius:12px;border:1px solid var(--border);overflow:hidden}
+    .net3d canvas{display:block;width:100%;height:clamp(320px,46vh,460px);touch-action:none;color:var(--text)}
+    .net3d .hud{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
+    .net3d .hud .btn{padding:5px 10px;font-size:.75rem;background:var(--surface);opacity:.94}
+    .legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:.75rem;color:var(--muted)}
+    .legend i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:5px;border-radius:2px}
+    .detail{margin-top:10px;padding:11px 13px;border:1px solid var(--border);border-radius:11px;background:var(--surface-2);font-size:.83rem;display:none}
+    .detail.on{display:block}
+    .detail b{display:block;font-size:.9rem}
+    .detail small{color:var(--muted);font-family:ui-monospace,monospace}
+    .detail p{margin:6px 0 0;color:var(--muted)}
+    .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,26px);opacity:0;pointer-events:none;transition:.22s;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:11px;padding:11px 16px;font-size:.85rem;font-weight:600;z-index:50;max-width:92vw}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .toast.err{border-color:var(--danger);color:var(--danger)}
+    .foot{grid-column:1/-1;color:var(--muted);font-size:.76rem;text-align:center;padding:2px 0 22px}
     .foot code{font-family:ui-monospace,monospace;color:var(--accent)}
-    .skel{color:var(--muted);font-size:.86rem;padding:8px 2px}
+    .skel{color:var(--muted);font-size:.84rem;padding:10px 2px}
   </style>
 </head>
 <body>
   <div class="topbar">
     <div class="logo">P</div>
-    <div class="brand"><b>Portafolio Studio</b><span>Estudio creativo · espacio de trabajo remoto</span></div>
+    <div class="brand"><b>Portafolio Studio</b><span>Estudio creativo · acceso remoto</span></div>
+    <nav class="nav">
+      <button data-view="panel" class="on">◧ Panel</button>
+      <button data-view="red">🛰️ Red 3D</button>
+    </nav>
     <div class="spacer"></div>
     <span class="badge" id="bridge"><span class="dot warn"></span> comprobando…</span>
     <span class="node" id="node">nodo: —</span>
     <span class="badge" id="userChip" style="display:none"><span class="dot ok"></span> <b id="userName"></b></span>
-    <button class="btn" id="logout" title="Cerrar sesión" style="display:none">Salir</button>
-    <button class="btn" id="theme" title="Tema">◐</button>
+    <button class="btn ghost" id="logout" style="display:none">Salir</button>
+    <button class="btn ghost" id="theme" title="Cambiar tema">◐</button>
   </div>
 
+  <div class="view on" id="viewPanel">
   <div class="wrap">
-    <section class="card hero">
-      <div class="body">
-        <h1>Bienvenido a tu espacio de trabajo</h1>
-        <p>Accede a los proyectos, la cartera de clientes y los archivos del estudio desde cualquier lugar, a través del <b>nodo puente en la nube</b> (HTTPS, self-healing). Los servicios internos permanecen protegidos en la red del estudio.</p>
+    <section class="hero">
+      <div>
+        <h1>Tu espacio de trabajo, desde cualquier lugar</h1>
+        <p>Accedes a la plataforma del estudio a través del <b>nodo puente en la nube</b> (HTTPS, self-healing).
+           Con el enlace activo trabajas contra los sistemas reales de la sede; si el enlace cae, este nodo
+           te sigue mostrando la última copia en modo consulta.</p>
       </div>
-      <div class="body" style="text-align:center">
-        <div class="src" id="srcBadge"><span class="dot warn"></span> origen de datos</div>
-        <div class="node" id="synced" style="margin-top:8px">—</div>
+      <div class="kpis">
+        <div class="kpi"><b id="kClientes">—</b><small>Clientes</small></div>
+        <div class="kpi"><b id="kActivos">—</b><small>Proyectos activos</small></div>
+        <div class="kpi"><b id="kCartera">—</b><small>Cartera</small></div>
+        <div class="kpi"><b id="kArchivos">—</b><small>Archivos en NAS</small></div>
       </div>
+      <div><span class="pill fb" id="srcBadge">origen de datos</span> <span class="node" id="synced">—</span></div>
     </section>
 
-    <section class="card">
-      <header>
-        <h2>👥 Cartera de clientes</h2>
-        <span class="sub" id="cliMeta">—</span>
-      </header>
-      <div class="body">
-        <div id="cliTable" class="skel">Cargando clientes…</div>
-        <div style="margin-top:12px"><button class="btn" onclick="loadClientes()">↻ Actualizar</button></div>
-      </div>
-    </section>
+    <div class="col-main">
+      <section class="card">
+        <header>
+          <h2>👥 Cartera de clientes</h2>
+          <span class="sub" id="cliMeta">—</span>
+        </header>
+        <div class="toolbar">
+          <div class="search"><input id="q" type="search" placeholder="Buscar cliente, empresa, proyecto o ciudad…" autocomplete="off"></div>
+          <select id="fEstado">
+            <option value="">Todos los estados</option>
+            <option value="activo">Activo</option>
+            <option value="entregado">Entregado</option>
+            <option value="pausado">Pausado</option>
+            <option value="prospecto">Prospecto</option>
+          </select>
+          <button class="btn" id="reload">↻ Actualizar</button>
+        </div>
+        <div class="tablebox"><div id="cliTable" class="skel">Cargando clientes…</div></div>
+      </section>
 
-    <section class="card">
-      <header><h2>🗂️ Directorio de servicios</h2></header>
-      <div class="body"><div class="svc" id="svc"></div></div>
-    </section>
+      <section class="card">
+        <header>
+          <h2>📁 Archivos del estudio · NAS</h2>
+          <span class="sub" id="nasMeta">—</span>
+          <button class="btn" id="reloadFiles" title="Volver a leer el inventario sincronizado desde la sede">↻ Actualizar</button>
+        </header>
+        <div class="body">
+          <div class="ro">🔒 <span>Nodo de respaldo en <b>solo lectura</b>: el enlace con la sede está caído.
+            Puedes consultar el inventario del NAS; subir y descargar se rehabilita al volver el enlace.</span></div>
+          <div class="flist" id="fileList"><div class="skel">Cargando inventario…</div></div>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="col-side">
+      <section class="card">
+        <header><h2>🗂️ Directorio de servicios</h2></header>
+        <div class="body"><div class="svc" id="svc"></div></div>
+      </section>
+    </div>
 
     <div class="foot">
-      Sede on-premise <code>10.0.50.0/24</code> · Nodo puente AWS · k3s + TLS Let's Encrypt ·
-      la continuidad operativa está garantizada en local aunque caiga internet.
+      Sede on-premise <code>10.0.50.0/24</code> · nodo puente AWS · k3s + TLS Let's Encrypt ·
+      la continuidad operativa está garantizada en la sede aunque caiga internet.
     </div>
   </div>
 
+  </div><!-- /viewPanel -->
+
+  <div class="view" id="viewRed">
+    <div class="redview">
+      <div class="redstage">
+        <canvas id="red3d"></canvas>
+        <div class="hud">
+          <button class="btn" id="n3dAuto">⏸ Pausar giro</button>
+          <button class="btn" id="n3dReset">⟲ Vista inicial</button>
+        </div>
+      </div>
+      <aside class="redside">
+        <section class="card">
+          <header><h2>🧭 Cómo leer la maqueta</h2></header>
+          <div class="body">
+            <div class="legend" style="margin:0;flex-direction:column;gap:7px">
+              <span><i style="border-color:#b6c2d9"></i>Cable de red · LAN de la sede</span>
+              <span><i style="border-color:#3b5bdb;border-top-style:dashed"></i>Enlace público · WAN</span>
+              <span><i style="border-color:#f59e0b;border-top-style:dashed"></i>Túnel cifrado sede ↔ nube</span>
+              <span>🟢 enlace activo · 🔴 enlace caído</span>
+              <span style="color:var(--muted)">Sin túnel, la sede queda inalcanzable desde la nube: ese lado se muestra caído.</span>
+              <span style="color:var(--muted)">Estás viendo el nodo de respaldo: el túnel con la sede aparece caído porque la puerta conmutó aquí.</span>
+            </div>
+          </div>
+        </section>
+        <section class="card">
+          <header><h2>🖧 Equipos</h2></header>
+          <div class="body"><div class="devlist" id="devlist"></div></div>
+        </section>
+        <section class="card">
+          <header><h2>📋 Ficha del equipo</h2></header>
+          <div class="body">
+            <div class="detail on" id="n3dDetail" style="margin:0">
+              Selecciona un equipo en la maqueta o en la lista para ver su función en la plataforma.
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div><!-- /viewRed -->
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/red3d.js?v=8360c011"></script>
   <script>
     // Directorio real del cluster. remote=accesible por este portal; local=servicio interno de la sede.
     const SERVICES = [
-      {i:"🎨",n:"Portafolio de proyectos",d:"App del estudio · FastAPI ×2 · HAProxy HA",r:true},
+      {i:"🎨",n:"Portafolio de proyectos",d:"FastAPI ×2 · HAProxy HA",r:true},
       {i:"🗄️",n:"Cartera de clientes",d:"PostgreSQL 14 · vm-db (vía puente)",r:true},
+      {i:"💽",n:"Transferencia de archivos",d:"NFS · vm-nas (RAID1) · vía puente",r:true},
       {i:"🌐",n:"DNS interno",d:"bind9 · vm-infra",r:false},
       {i:"📡",n:"DHCP",d:"isc-dhcp-server · vm-infra",r:false},
       {i:"🪪",n:"Cuentas del equipo",d:"OpenLDAP · vm-infra",r:false},
-      {i:"📁",n:"Archivos de proyectos",d:"Samba (SMB) · vm-nas / RAID1",r:false},
-      {i:"💽",n:"Almacenamiento",d:"NFS · vm-nas",r:false},
-      {i:"🔐",n:"Entrega a clientes",d:"FTPS cifrado (vsftpd) · vm-infra",r:false},
+      {i:"📁",n:"Archivos de proyectos",d:"Samba (SMB) · vm-nas",r:false},
+      {i:"🔐",n:"Entrega a clientes",d:"FTPS cifrado · vm-infra",r:false},
       {i:"📊",n:"Observabilidad",d:"Prometheus + Grafana · vm-infra",r:false},
       {i:"🛡️",n:"Seguridad perimetral",d:"ufw · fail2ban · PKI propia",r:false},
     ];
-
     const $ = s => document.querySelector(s);
+    const esc = s => String(s ?? '').replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+    const money = v => v==null ? '—' : 'S/ ' + Number(v).toLocaleString('es-PE',{maximumFractionDigits:0});
+    const kb = n => n==null ? '—' : n<1024 ? n+' B' : n<1048576 ? (n/1024).toFixed(1)+' KB' : (n/1048576).toFixed(1)+' MB';
+    const fecha = s => { try{ return new Date(s).toLocaleString('es-PE',{dateStyle:'short',timeStyle:'short'}); }catch(e){ return s||'—'; } };
 
-    // fetch con guardia de sesión: 401 -> vuelve al login
+    let toastT;
+    function toast(msg, tipo){
+      const t = $("#toast");
+      t.textContent = msg; t.className = 'toast show ' + (tipo||'');
+      clearTimeout(toastT); toastT = setTimeout(()=> t.className='toast', 3800);
+    }
     async function api(path, opts){
       const r = await fetch(path, opts);
       if(r.status === 401){ location.href = '/login'; throw new Error('401'); }
       return r;
     }
-
     async function loadMe(){
-      try{
-        const r = await api('/api/me'); const d = await r.json();
-        $("#userName").textContent = d.user;
-        $("#userChip").style.display = '';
-        $("#logout").style.display = '';
-      }catch(e){}
+      try{ const d = await (await api('/api/me')).json();
+        $("#userName").textContent = d.user; $("#userChip").style.display=''; $("#logout").style.display=''; }catch(e){}
     }
-
-    $ && (window.doLogout = async ()=>{
-      try{ await fetch('/api/logout',{method:'POST'}); }catch(e){}
-      location.href = '/login';
-    });
-
     function renderServices(){
       $("#svc").innerHTML = SERVICES.map(s=>`
-        <div class="svc-row">
-          <div class="ico">${s.i}</div>
+        <div class="svc-row"><div class="ico">${s.i}</div>
           <div class="meta"><b>${s.n}</b><small>${s.d}</small></div>
-          <span class="tag ${s.r?'remote':'local'}">${s.r?'REMOTO':'INTERNO'}</span>
-        </div>`).join("");
+          <span class="chip ${s.r?'remote':'local'}">${s.r?'REMOTO':'INTERNO'}</span></div>`).join("");
     }
 
     async function loadStatus(){
       try{
-        const r = await api('/api/status'); const s = await r.json();
+        const s = await (await api('/api/status')).json();
         $("#node").textContent = 'nodo: ' + (s.node||'—');
         const up = s.bridge === 'up';
-        $("#bridge").innerHTML = `<span class="dot ${up?'ok':'warn'}"></span> ${up?'Sede on-premise conectada':'Modo autónomo (fallback)'}`;
+        $("#bridge").innerHTML = `<span class="dot ${up?'ok':'warn'}"></span> ${
+          up ? 'Respaldo con copia reciente' : (s.bridge==='stale' ? 'Respaldo · copia sin actualizar' : 'Respaldo autónomo')}`;
         const sb = $("#srcBadge");
-        sb.className = 'src ' + (up?'on':'fb');
-        sb.innerHTML = `<span class="dot ${up?'ok':'warn'}"></span> ${s.source||'—'}`;
-        $("#synced").textContent = up
-          ? `sincronizado hace ${s.age_seconds ?? '?'} s · ${s.registros ?? '?'} registros`
-          : 'sirviendo copia local (sede no disponible)';
+        sb.className = 'pill ' + (up?'on':'fb');
+        sb.textContent = s.source || '—';
+        $("#synced").textContent = s.age_seconds != null
+          ? `última sincronización con la sede hace ${s.age_seconds} s · ${s.registros ?? '?'} registros`
+          : 'sirviendo copia local (la sede nunca sincronizó)';
+        // Ver esta interfaz ya significa que la puerta conmutó al respaldo: el túnel
+        // está caído. Lo fresco o viejo de la copia solo afecta a los datos mostrados.
+        if(red3dListo) RED3D.setEstado({tunel:false, internet:true, caidoLado:'sede'});
       }catch(e){ $("#bridge").innerHTML = '<span class="dot warn"></span> sin conexión'; }
     }
 
-    async function loadClientes(){
-      $("#cliTable").className='skel'; $("#cliTable").textContent='Cargando clientes…';
-      try{
-        const r = await api('/api/clientes'); const d = await r.json();
-        const rows = d.clientes||[];
-        $("#cliMeta").textContent = d.source || '';
-        $("#cliTable").className='';
-        $("#cliTable").innerHTML = `<table><thead><tr><th>ID</th><th>Nombre</th></tr></thead><tbody>${
-          rows.map(c=>`<tr><td class="id">${c.id}</td><td>${c.nombre}</td></tr>`).join('')
-        }</tbody></table>`;
-      }catch(e){ $("#cliTable").textContent='No se pudo cargar (servicio no disponible).'; }
+    // ---- Clientes: se cargan una vez y se filtran en el navegador ----
+    let CLIENTES = [], DETALLE = false;
+
+    function filtrados(){
+      const q = $("#q").value.trim().toLowerCase();
+      const est = $("#fEstado").value;
+      return CLIENTES.filter(c=>{
+        if(est && (c.estado||'') !== est) return false;
+        if(!q) return true;
+        return [c.nombre,c.empresa,c.proyecto,c.ciudad,c.contacto,c.email]
+          .some(v => String(v||'').toLowerCase().includes(q));
+      });
     }
 
-    $("#theme").onclick = ()=>{
-      const cur = document.documentElement.getAttribute('data-theme');
-      const next = cur==='dark'?'light':(cur==='light'?'dark':(matchMedia('(prefers-color-scheme:dark)').matches?'light':'dark'));
-      document.documentElement.setAttribute('data-theme', next);
+    function renderClientes(src){
+      const rows = filtrados();
+      $("#cliMeta").textContent = `${rows.length} de ${CLIENTES.length}${src?' · '+src:''}`;
+      if(!rows.length){
+        $("#cliTable").className = 'empty';
+        $("#cliTable").textContent = CLIENTES.length ? 'Ningún cliente coincide con el filtro.' : 'Sin datos disponibles.';
+        return;
+      }
+      $("#cliTable").className = '';
+      const head = DETALLE
+        ? '<tr><th>ID</th><th>Cliente</th><th>Empresa</th><th>Proyecto</th><th>Estado</th><th>Presupuesto</th></tr>'
+        : '<tr><th>ID</th><th>Cliente</th></tr>';
+      $("#cliTable").innerHTML = `<table><thead>${head}</thead><tbody>${
+        rows.map(c=> DETALLE
+          ? `<tr>
+               <td class="id" data-l="ID">${c.id}</td>
+               <td data-l="Cliente"><div><b>${esc(c.nombre)}</b><span class="sec">${esc(c.email||c.contacto||'')}</span></div></td>
+               <td data-l="Empresa"><div>${esc(c.empresa||'—')}<span class="sec">${esc(c.ciudad||'')}</span></div></td>
+               <td data-l="Proyecto">${esc(c.proyecto||'—')}</td>
+               <td data-l="Estado"><span class="tag ${esc(c.estado||'prospecto')}">${esc(c.estado||'—')}</span></td>
+               <td class="num" data-l="Presupuesto">${money(c.presupuesto)}</td></tr>`
+          : `<tr><td class="id" data-l="ID">${c.id}</td><td data-l="Cliente">${esc(c.nombre)}</td></tr>`).join('')
+      }</tbody></table>`;
+    }
+
+    function renderKpis(){
+      $("#kClientes").textContent = CLIENTES.length;
+      $("#kActivos").textContent = CLIENTES.filter(c=>c.estado==='activo').length;
+      $("#kCartera").textContent = money(CLIENTES.reduce((a,c)=> a + Number(c.presupuesto||0), 0));
+    }
+
+    async function loadClientes(){
+      try{
+        const d = await (await api('/api/clientes')).json();
+        CLIENTES = d.clientes || [];
+        DETALLE = CLIENTES.some(c => c.empresa !== undefined);
+        renderClientes(d.source); renderKpis();
+      }catch(e){ $("#cliTable").className='empty'; $("#cliTable").textContent='Servicio no disponible.'; }
+    }
+
+    async function loadFiles(){
+      try{
+        const d = await (await api('/api/archivos')).json();
+        const nas = d.nas||{};
+        $("#nasMeta").textContent = nas.synced_at
+          ? `${nas.origen} · inventario del ${fecha(nas.synced_at)}` : (nas.origen||'—');
+        const rows = d.archivos||[];
+        $("#kArchivos").textContent = rows.length;
+        if(!rows.length){
+          $("#fileList").innerHTML = `<div class="empty">Sin archivos en el inventario${
+            nas.synced_at ? ' (la sede no tenía ninguno al sincronizar)' : ' (la sede aún no ha sincronizado)'}.</div>`;
+          return rows.length;
+        }
+        $("#fileList").innerHTML = rows.map(f=>`
+          <div class="frow">
+            <div class="fico">📄</div>
+            <div class="fmeta"><b>${esc(f.nombre)}</b>
+              <small>${kb(f.bytes)} · ${esc(f.subido_por||'—')} · ${fecha(f.modificado)}</small></div>
+            <span class="lock" title="Disponible al volver el enlace">🔒</span>
+          </div>`).join('');
+        return rows.length;
+      }catch(e){ $("#fileList").innerHTML = '<div class="empty">Inventario no disponible.</div>'; return null; }
+    }
+
+    // Relee el inventario que la sede publica en este nodo (lo empuja bridge-sync.sh).
+    $("#reloadFiles").onclick = async ()=>{
+      const b = $("#reloadFiles");
+      b.disabled = true; b.textContent = '… Actualizando';
+      const n = await loadFiles();
+      b.disabled = false; b.textContent = '↻ Actualizar';
+      toast(n === null ? 'No se pudo leer el inventario del NAS.'
+                       : `Inventario del NAS actualizado · ${n} archivo${n===1?'':'s'}`,
+            n === null ? 'err' : '');
     };
 
-    document.getElementById('logout').onclick = window.doLogout;
-    renderServices(); loadMe(); loadStatus(); loadClientes();
+    $("#q").addEventListener('input', ()=> renderClientes());
+    $("#fEstado").addEventListener('change', ()=> renderClientes());
+    $("#reload").onclick = ()=>{ loadClientes(); loadFiles(); loadStatus(); toast('Datos actualizados'); };
+    $("#logout").onclick = async ()=>{ try{ await fetch('/api/logout',{method:'POST'});}catch(e){} location.href='/login'; };
+    $("#theme").onclick = ()=>{ const c=document.documentElement.getAttribute('data-theme');
+      document.documentElement.setAttribute('data-theme', c==='dark'?'light':(c==='light'?'dark':(matchMedia('(prefers-color-scheme:dark)').matches?'light':'dark'))); };
+
+    // ---- Vistas: panel de trabajo / maqueta de red (con enlace directo por #hash) ----
+    const ICONO = {router:"🔀", switch:"🔗", server:"🖥️", nas:"💽", pc:"🧑‍💻", cloud:"☁️"};
+    let red3dListo = false;
+
+    function initRed3D(){
+      if(red3dListo) return;
+      red3dListo = true;
+      RED3D.init({ canvas: $("#red3d"), onSelect: pintaFicha });
+      RED3D.spread(1.35);       // vista amplia: los equipos se separan y no se solapan
+      RED3D.setEstado({tunel:false, internet:true, caidoLado:'sede'});
+      $("#devlist").innerHTML = RED3D.nodos().map(n=>`
+        <button data-n="${n.id}">${ICONO[n.kind]||"⬛"}
+          <span><b>${esc(n.t)}</b><small>${esc(n.s)}</small></span></button>`).join('');
+      $("#devlist").querySelectorAll('button').forEach(b=>{ b.onclick = ()=> RED3D.select(b.dataset.n); });
+    }
+
+    function pintaFicha(n){
+      const d = $("#n3dDetail");
+      $("#devlist").querySelectorAll('button').forEach(b=> b.classList.toggle('on', !!n && b.dataset.n === n.id));
+      d.innerHTML = n
+        ? `<b>${esc(n.t)}</b><small>${esc(n.s)}</small><p>${esc(n.det)}</p>`
+        : 'Selecciona un equipo en la maqueta o en la lista para ver su función en la plataforma.';
+    }
+
+    function mostrarVista(v){
+      const red = v === 'red';
+      $("#viewPanel").classList.toggle('on', !red);
+      $("#viewRed").classList.toggle('on', red);
+      document.querySelectorAll('.nav button').forEach(b=> b.classList.toggle('on', b.dataset.view === v));
+      if(red){ initRed3D(); requestAnimationFrame(()=> RED3D.resize()); }
+      if(location.hash.slice(2) !== v) location.hash = '#/' + v;
+    }
+    document.querySelectorAll('.nav button').forEach(b=> b.onclick = ()=> mostrarVista(b.dataset.view));
+    window.addEventListener('hashchange', ()=> mostrarVista(location.hash === '#/red' ? 'red' : 'panel'));
+
+    $("#n3dAuto").onclick = e => e.target.textContent = RED3D.auto() ? '⏸ Pausar giro' : '▶ Reanudar giro';
+    $("#n3dReset").onclick = ()=>{ RED3D.reset(); RED3D.spread(1.35); pintaFicha(null); };
+    mostrarVista(location.hash === '#/red' ? 'red' : 'panel');
+
+    renderServices(); loadMe(); loadStatus(); loadClientes(); loadFiles();
     setInterval(loadStatus, 5000);
+    setInterval(loadFiles, 30000);
   </script>
 </body>
 </html>
