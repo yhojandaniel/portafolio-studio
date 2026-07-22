@@ -19,6 +19,15 @@ declare -A NODES=( [vm-app1]=10.0.50.21 [vm-app2]=10.0.50.22 )
 if [ "$#" -gt 0 ]; then TARGETS=("$@"); else TARGETS=(vm-app1 vm-app2); fi
 
 [ -d "$SRC" ] || { echo "ERROR: no existe $SRC" >&2; exit 1; }
+
+# Versiona el motor 3D en el HTML con su propio hash: sin esto el navegador puede
+# seguir ejecutando una copia antigua tras un despliegue y la maqueta se ve
+# desincronizada respecto al portal remoto.
+if [ -f "$SRC/static/red3d.js" ]; then
+    V=$(md5sum "$SRC/static/red3d.js" | cut -c1-8)
+    sed -i -E "s|src=\"/static/red3d\.js(\?v=[^\"]*)?\"|src=\"/static/red3d.js?v=$V\"|" "$SRC/static/index.html"
+    echo "==> motor 3D versionado como ?v=$V"
+fi
 if command -v rsync >/dev/null 2>&1; then COPY=rsync; else COPY=scp; fi
 echo "==> Fuente: $SRC"
 echo "==> Método de copia: $COPY"
@@ -45,8 +54,15 @@ for name in "${TARGETS[@]}"; do
     ssh "${SSH_USER}@${ip}" "$BUILD"
     ssh "${SSH_USER}@${ip}" "cd '$DEST' && (docker compose ps || docker-compose ps)"
 
-    # 3) salud local en el nodo (/health es público)
-    ssh "${SSH_USER}@${ip}" "curl -s -o /dev/null -w '    health local -> HTTP %{http_code}\n' http://127.0.0.1:8000/health"
+    # 3) salud local en el nodo (/health es público). Se espera a que uvicorn abra el
+    #    puerto: sin reintentos el primer curl da 000 y aborta el despliegue del otro nodo.
+    ssh "${SSH_USER}@${ip}" '
+for i in $(seq 1 20); do
+    code=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8000/health || true)
+    [ "$code" = "200" ] && break
+    sleep 1
+done
+echo "    health local -> HTTP $code"'
 done
 
 echo "=================================================="
