@@ -220,21 +220,24 @@ Guion completo de la demostración: **`docs/unidad-4/cloud/hybrid-runbook.md`**.
   Elastic IP liberada, grupo de seguridad borrado. El repositorio conserva todo lo necesario
   para reconstruirlo (`docs/unidad-4/cloud/01-provision-ec2.sh` en adelante).
 
-> **Seguridad.** Este es un laboratorio académico: las credenciales de demostración, la CA y
-> los secretos de sesión versionados sirven para reproducir la práctica y **no deben
-> reutilizarse en producción**. Las claves privadas y los secretos reales (`*.pem`,
-> `secrets.env`, `cloud-state.env`) están excluidos en `.gitignore`.
+> **Seguridad.** El repositorio no contiene ningún secreto real. Las contraseñas, el secreto
+> de sesión, la cuenta de AWS y los identificadores de sus recursos aparecen como marcadores
+> (`CAMBIAR_ESTA_CLAVE`, `GENERAR_CON_openssl_rand_hex_32`, `ID_DE_CUENTA_AWS`…) que hay que
+> sustituir antes de desplegar. Las claves privadas y los secretos reales (`*.pem`,
+> `secrets.env`, `cloud-state.env`) nunca se versionaron: están excluidos en `.gitignore`.
+>
+> Genera el secreto de sesión con `openssl rand -hex 32` y usa **el mismo valor en la sede y
+> en la nube**: de eso depende que la sesión sobreviva al failover. Los clientes de
+> `seed-clientes.sql` son ficticios, con correos en `example.com`.
 
 ---
 
 ## 10. Créditos
 
 **Curso:** Administración de Servidores (3104) · Ciclo V · Semestre 2026-I
-**Docente:** (docente del curso)
 **Universidad Nacional Hermilio Valdizán** — Huánuco, Perú
 
-**Integrantes**
+**Autor:** Jara Eugenio, Yhojan Daniel
 
-- (integrante del grupo)
-- Jara Eugenio, Yhojan Daniel
-- (integrante del grupo)
+> El proyecto se desarrolló y se expuso en grupo. Los nombres del resto del equipo y
+> del docente no se publican aquí por no ser datos míos.
